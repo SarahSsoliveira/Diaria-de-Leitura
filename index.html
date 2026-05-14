@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Diario Leitura</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app">
+
+  
+  <div class="header">
+    <span class="header-icon">📚</span>
+    <h1>Meu Diario Leitura</h1>
+  </div>
+
+  
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('livros', this)">📚 Meus Livros</button>
+    <button class="tab-btn" onclick="switchTab('timer', this)">⏱️ Timer de Leitura</button>
+    <button class="tab-btn" onclick="switchTab('diario', this)">📒 Diário de Leitura</button>
+  </div>
+
+  
+  <div class="tab-content active" id="tab-livros">
+    <div class="layout">
+
+      
+      <div>
+        <div class="panel">
+          <div class="panel-title">Adicionar Livro</div>
+          <div class="form-grid">
+            <input class="form-input" id="inputTitulo" placeholder="Título do Livro">
+            <input class="form-input" id="inputAutor" placeholder="Autor">
+            <input class="form-input" id="inputPaginas" type="number" placeholder="Total de Páginas" min="1">
+          </div>
+          <div class="form-row">
+            <button class="btn btn-primary" onclick="adicionarLivro()">➕ Adicionar Livro</button>
+          </div>
+        </div>
+
+        <div class="section-label">Minha Lista de Livros</div>
+        <div class="book-list" id="bookList"></div>
+        <div class="empty" id="emptyState" style="display:none">
+          <div class="empty-icon">📭</div>
+          <p>Nenhum livro na lista ainda.<br>Adicione seu primeiro livro acima!</p>
+        </div>
+      </div>
+
+      
+      <div class="sidebar">
+
+        
+        <div class="panel">
+          <div class="panel-title">Timer de Leitura</div>
+          <div class="timer-display" id="timerDisplay">30:00</div>
+          <div class="timer-buttons">
+            <button class="btn btn-primary btn-sm" onclick="iniciarTimer()">▶ Iniciar</button>
+            <button class="btn btn-outline btn-sm" onclick="pausarTimer()">⏸ Pausar</button>
+            <button class="btn btn-outline btn-sm" onclick="resetarTimer()">↺ Resetar</button>
+          </div>
+          <div class="sessions-count">Sessões hoje: <span id="sessionsCount">0</span></div>
+        </div>
+
+        
+        <div class="panel">
+          <div class="random-box">
+            <p>Não sabe o que ler hoje?</p>
+            <button class="btn btn-primary" onclick="sortearLivro()">🎲 Sortear Livro</button>
+            <div id="randomResult"></div>
+          </div>
+        </div>
+
+        
+        <div class="panel diary-panel">
+          <div class="diary-header">
+            <span class="diary-title">📒 Diário de Leitura</span>
+          </div>
+          <div class="diary-list" id="diaryListSide"></div>
+          <div class="diary-form">
+            <input id="diaryBook" placeholder="Título do livro">
+            <div class="diary-star-row" id="diaryStarsSide">
+              <span class="diary-star" onclick="setDiaryStar(1)">☆</span>
+              <span class="diary-star" onclick="setDiaryStar(2)">☆</span>
+              <span class="diary-star" onclick="setDiaryStar(3)">☆</span>
+              <span class="diary-star" onclick="setDiaryStar(4)">☆</span>
+              <span class="diary-star" onclick="setDiaryStar(5)">☆</span>
+            </div>
+            <textarea id="diaryComment" rows="2" placeholder="Seu comentário..."></textarea>
+            <button class="btn btn-primary btn-sm" style="width:100%" onclick="adicionarDiario()">Salvar Registro</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="tab-content" id="tab-timer">
+    <div class="timer-full">
+      <div class="panel-title" style="font-size:1.3rem">⏱️ Timer de Leitura</div>
+      <div class="timer-display" id="timerDisplay2">25:00</div>
+      <div class="timer-buttons" style="margin-top:10px">
+        <button class="btn btn-primary" onclick="iniciarTimer()">▶ Iniciar</button>
+        <button class="btn btn-outline" onclick="pausarTimer()">⏸ Pausar</button>
+        <button class="btn btn-outline" onclick="resetarTimer()">↺ Resetar</button>
+      </div>
+      <p style="margin-top:16px;color:var(--ink-muted);font-size:.9rem">
+        Sessões completadas hoje: <strong id="sessionsCount2">0</strong>
+      </p>
+      <div style="margin-top:30px;text-align:left">
+        <div class="section-label">Histórico de Sessões</div>
+        <ul class="history-list" id="historyList">
+          <li style="color:var(--ink-muted);font-size:.88rem">Nenhuma sessão registrada ainda.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-content" id="tab-diario">
+    <div class="diary-full">
+      <div class="panel-title" style="font-size:1.2rem;margin-bottom:20px">📒 Diário de Leitura</div>
+      <div class="form-grid" style="grid-template-columns:1fr 1fr">
+        <input class="form-input" id="diaryBook2" placeholder="Título do livro">
+        <input class="form-input" id="diaryComment2" placeholder="Comentário">
+      </div>
+      <div style="margin:10px 0 14px;display:flex;gap:6px;align-items:center">
+        <span style="font-size:.85rem;color:var(--ink-muted)">Nota:</span>
+        <div id="diaryStarsFull">
+          <span class="diary-star" onclick="setDiaryStarFull(1)">☆</span>
+          <span class="diary-star" onclick="setDiaryStarFull(2)">☆</span>
+          <span class="diary-star" onclick="setDiaryStarFull(3)">☆</span>
+          <span class="diary-star" onclick="setDiaryStarFull(4)">☆</span>
+          <span class="diary-star" onclick="setDiaryStarFull(5)">☆</span>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="adicionarDiario2()">Salvar</button>
+      </div>
+      <div id="diaryListFull"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
